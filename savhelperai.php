@@ -185,9 +185,12 @@ class Savhelperai extends Module
             JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE
         );
 
-        $jsUrl = $this->_path . 'views/js/savhelperai.js?v=' . urlencode($this->version);
+        $cssUrl = $this->_path . 'views/css/savhelperai.css?v=' . urlencode($this->version);
+        $jsUrl  = $this->_path . 'views/js/savhelperai.js?v='  . urlencode($this->version);
 
-        return '<script type="text/javascript">var savHelperAI = ' . $jsonData . ';</script>' . "\n"
+        return '<link rel="stylesheet" type="text/css" href="'
+            . htmlspecialchars($cssUrl, ENT_QUOTES, 'UTF-8') . '">' . "\n"
+            . '<script type="text/javascript">var savHelperAI = ' . $jsonData . ';</script>' . "\n"
             . '<script type="text/javascript" src="'
             . htmlspecialchars($jsUrl, ENT_QUOTES, 'UTF-8')
             . '"></script>';
